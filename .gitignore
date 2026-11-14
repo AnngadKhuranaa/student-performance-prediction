@@ -1,0 +1,18 @@
+# Virtual environment
+.venv/
+
+# Python cache / build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit local secrets (not used, but never commit if created)
+.streamlit/secrets.toml
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
