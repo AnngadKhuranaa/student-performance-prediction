@@ -1,0 +1,224 @@
+{
+  "scenario": "A",
+  "test_set_used": false,
+  "cv": {
+    "outer": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42), same folds as the RF",
+    "inner_early_stopping_split": "stratified 20% of each outer-train fold, random_state = 42 + fold",
+    "keras_seed": "42 + fold, set before every model"
+  },
+  "training": {
+    "max_epochs": 200,
+    "batch_size": 32,
+    "early_stopping_patience": 20,
+    "restore_best_weights": true,
+    "class_weight": "balanced, from inner-train labels"
+  },
+  "configurations": [
+    {
+      "config": "baseline",
+      "hidden_units": [
+        64,
+        32
+      ],
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "l2": 0.0001
+    },
+    {
+      "config": "candidate_1",
+      "hidden_units": [
+        64,
+        32
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "l2": 0.0001
+    },
+    {
+      "config": "candidate_2",
+      "hidden_units": [
+        64,
+        32
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.001,
+      "l2": 0.0001
+    },
+    {
+      "config": "candidate_3",
+      "hidden_units": [
+        64,
+        32
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.0005,
+      "l2": 0.001
+    },
+    {
+      "config": "candidate_4",
+      "hidden_units": [
+        32,
+        16
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.001,
+      "l2": 0.0001
+    },
+    {
+      "config": "candidate_5",
+      "hidden_units": [
+        32,
+        16
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.0005,
+      "l2": 0.001
+    },
+    {
+      "config": "candidate_6",
+      "hidden_units": [
+        128,
+        64
+      ],
+      "dropout": 0.2,
+      "learning_rate": 0.0005,
+      "l2": 0.0001
+    },
+    {
+      "config": "candidate_7",
+      "hidden_units": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.001,
+      "l2": 0.001
+    },
+    {
+      "config": "candidate_8",
+      "hidden_units": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.0005,
+      "l2": 0.0001
+    }
+  ],
+  "search_complete": true,
+  "failed_configurations": [],
+  "baseline_reference": {
+    "params": {
+      "hidden_units": [
+        64,
+        32
+      ],
+      "dropout": 0.3,
+      "learning_rate": 0.001,
+      "l2": 0.0001
+    },
+    "mean_cv_macro_f1": 0.5326181810660062,
+    "std_cv_macro_f1": 0.069708015856182,
+    "mean_accuracy": 0.5319454817027633,
+    "mean_low_recall": 0.7,
+    "std_low_recall": 0.07288689868556626,
+    "mean_best_epoch": 24.8,
+    "folds": [
+      {
+        "fold": 1,
+        "macro_f1": 0.4512195121951219,
+        "low_recall": 0.6875
+      },
+      {
+        "fold": 2,
+        "macro_f1": 0.5156638852291026,
+        "low_recall": 0.625
+      },
+      {
+        "fold": 3,
+        "macro_f1": 0.6342240975152368,
+        "low_recall": 0.8125
+      },
+      {
+        "fold": 4,
+        "macro_f1": 0.47160402622587494,
+        "low_recall": 0.75
+      },
+      {
+        "fold": 5,
+        "macro_f1": 0.5903793841646948,
+        "low_recall": 0.625
+      }
+    ]
+  },
+  "best": {
+    "config": "candidate_7",
+    "params": {
+      "hidden_units": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.001,
+      "l2": 0.001
+    },
+    "mean_cv_macro_f1": 0.5479113368414079,
+    "std_cv_macro_f1": 0.03609492290137541,
+    "mean_accuracy": 0.5511389096340553,
+    "mean_low_recall": 0.65,
+    "std_low_recall": 0.1286953767623375,
+    "mean_best_epoch": 23.2,
+    "folds": [
+      {
+        "fold": 1,
+        "macro_f1": 0.4832647543490917,
+        "low_recall": 0.5625
+      },
+      {
+        "fold": 2,
+        "macro_f1": 0.548633822658284,
+        "low_recall": 0.625
+      },
+      {
+        "fold": 3,
+        "macro_f1": 0.5823766068099303,
+        "low_recall": 0.875
+      },
+      {
+        "fold": 4,
+        "macro_f1": 0.5437628714327744,
+        "low_recall": 0.5
+      },
+      {
+        "fold": 5,
+        "macro_f1": 0.581518628956959,
+        "low_recall": 0.6875
+      }
+    ]
+  },
+  "best_minus_baseline_macro_f1": 0.01529315577540169,
+  "one_standard_error": {
+    "threshold": 0.53176919659139,
+    "configs_within": [
+      "candidate_7",
+      "candidate_8",
+      "candidate_4",
+      "candidate_6",
+      "candidate_1",
+      "baseline"
+    ]
+  },
+  "random_forest_reference": {
+    "note": "Separate CV experiment (same outer folds, but the RF trains on the full outer-train fold and has no early-stopping holdout). Not a perfectly controlled comparison.",
+    "best_params": {
+      "model__max_depth": 10,
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 500,
+      "select__k": "all"
+    },
+    "mean_cv_macro_f1": 0.5982670184376788,
+    "std_cv_macro_f1": 0.05611185298180725,
+    "dnn_best_minus_rf_best": -0.05035568159627091
+  },
+  "total_runtime_seconds": 68.23592695899424
+}

@@ -1,0 +1,195 @@
+{
+  "test_set_used_for_training": false,
+  "test_set_used_for_tuning": false,
+  "test_set_evaluations": "single evaluation after all models were trained",
+  "n_train": 519,
+  "n_test": 130,
+  "scenario_b_same_rows_as_a": true,
+  "random_forest_params": {
+    "select__k": "all",
+    "model__n_estimators": 500,
+    "model__max_depth": null,
+    "model__min_samples_leaf": 3,
+    "model__class_weight": "balanced"
+  },
+  "dnn_params": {
+    "hidden_units": [
+      128,
+      64
+    ],
+    "dropout": 0.4,
+    "learning_rate": 0.001,
+    "l2": 0.001,
+    "epochs": 23,
+    "batch_size": 32,
+    "early_stopping": false,
+    "class_weight": "balanced, from all 519 training labels"
+  },
+  "random_seed": 42,
+  "dnn_final_training_loss": {
+    "A": [
+      1.3050146102905273,
+      1.194237232208252,
+      1.1078475713729858,
+      1.0573033094406128,
+      1.0532257556915283,
+      1.0383992195129395,
+      0.9905039072036743,
+      0.9910813570022583,
+      0.9362658262252808,
+      0.9213081002235413,
+      0.911507785320282,
+      0.8963698148727417,
+      0.8696903586387634,
+      0.8705349564552307,
+      0.8641836643218994,
+      0.8468131422996521,
+      0.848241925239563,
+      0.8426532745361328,
+      0.7959215641021729,
+      0.849988579750061,
+      0.8031376600265503,
+      0.7827953100204468,
+      0.7777029871940613
+    ],
+    "B": [
+      1.2177917957305908,
+      0.9813603162765503,
+      0.8695900440216064,
+      0.8044757843017578,
+      0.7499972581863403,
+      0.7083213925361633,
+      0.6487310528755188,
+      0.6757478713989258,
+      0.59806227684021,
+      0.5492700338363647,
+      0.5787294507026672,
+      0.5500030517578125,
+      0.5503664016723633,
+      0.5230211019515991,
+      0.5359980463981628,
+      0.5267524123191833,
+      0.49605369567871094,
+      0.4759258031845093,
+      0.4694047272205353,
+      0.4536663591861725,
+      0.4503333866596222,
+      0.4438285827636719,
+      0.4471372365951538
+    ]
+  },
+  "cv_references_scenario_a": {
+    "random_forest": {
+      "source": "Stage 5 GridSearchCV row (seed 42)",
+      "mean_cv_macro_f1": 0.5873127927335204,
+      "std_cv_macro_f1": 0.029444814902630914
+    },
+    "dnn": {
+      "source": "Stage 7 candidate_7 (5-fold CV with early stopping)",
+      "mean_cv_macro_f1": 0.5479113368414079,
+      "std_cv_macro_f1": 0.03609492290137541,
+      "mean_cv_low_recall": 0.65,
+      "mean_best_epoch": 23.2
+    }
+  },
+  "test_results": {
+    "scenario_a_random_forest": {
+      "accuracy": 0.5,
+      "macro_f1": 0.4616161616161616,
+      "weighted_f1": 0.5057031857031857,
+      "low_recall": 0.35,
+      "confusion_matrix": [
+        [
+          7,
+          6,
+          7
+        ],
+        [
+          15,
+          35,
+          21
+        ],
+        [
+          2,
+          14,
+          23
+        ]
+      ]
+    },
+    "scenario_a_dnn": {
+      "accuracy": 0.43846153846153846,
+      "macro_f1": 0.4141132883359293,
+      "weighted_f1": 0.43992041879240695,
+      "low_recall": 0.35,
+      "confusion_matrix": [
+        [
+          7,
+          7,
+          6
+        ],
+        [
+          17,
+          27,
+          27
+        ],
+        [
+          2,
+          14,
+          23
+        ]
+      ]
+    },
+    "scenario_b_random_forest": {
+      "accuracy": 0.8076923076923077,
+      "macro_f1": 0.7890999467424109,
+      "weighted_f1": 0.8074000737412774,
+      "low_recall": 0.75,
+      "confusion_matrix": [
+        [
+          15,
+          5,
+          0
+        ],
+        [
+          8,
+          53,
+          10
+        ],
+        [
+          0,
+          2,
+          37
+        ]
+      ]
+    },
+    "scenario_b_dnn": {
+      "accuracy": 0.7615384615384615,
+      "macro_f1": 0.7324398844083883,
+      "weighted_f1": 0.76082050058428,
+      "low_recall": 0.65,
+      "confusion_matrix": [
+        [
+          13,
+          7,
+          0
+        ],
+        [
+          12,
+          48,
+          11
+        ],
+        [
+          0,
+          1,
+          38
+        ]
+      ]
+    }
+  },
+  "saved_models": [
+    "models/random_forest.joblib",
+    "models/dnn.keras",
+    "models/dnn_preprocessor.joblib",
+    "models/model_metadata.json"
+  ]
+}

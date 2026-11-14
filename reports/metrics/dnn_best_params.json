@@ -1,0 +1,45 @@
+{
+  "config": "candidate_7",
+  "params": {
+    "hidden_units": [
+      128,
+      64
+    ],
+    "dropout": 0.4,
+    "learning_rate": 0.001,
+    "l2": 0.001
+  },
+  "mean_cv_macro_f1": 0.5479113368414079,
+  "std_cv_macro_f1": 0.03609492290137541,
+  "mean_accuracy": 0.5511389096340553,
+  "mean_low_recall": 0.65,
+  "std_low_recall": 0.1286953767623375,
+  "mean_best_epoch": 23.2,
+  "folds": [
+    {
+      "fold": 1,
+      "macro_f1": 0.4832647543490917,
+      "low_recall": 0.5625
+    },
+    {
+      "fold": 2,
+      "macro_f1": 0.548633822658284,
+      "low_recall": 0.625
+    },
+    {
+      "fold": 3,
+      "macro_f1": 0.5823766068099303,
+      "low_recall": 0.875
+    },
+    {
+      "fold": 4,
+      "macro_f1": 0.5437628714327744,
+      "low_recall": 0.5
+    },
+    {
+      "fold": 5,
+      "macro_f1": 0.581518628956959,
+      "low_recall": 0.6875
+    }
+  ]
+}

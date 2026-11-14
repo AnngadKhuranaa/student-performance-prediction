@@ -1,0 +1,77 @@
+{
+  "labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "rows": "true class",
+  "columns": "predicted class",
+  "scenario_a_random_forest": [
+    [
+      7,
+      6,
+      7
+    ],
+    [
+      15,
+      35,
+      21
+    ],
+    [
+      2,
+      14,
+      23
+    ]
+  ],
+  "scenario_a_dnn": [
+    [
+      7,
+      7,
+      6
+    ],
+    [
+      17,
+      27,
+      27
+    ],
+    [
+      2,
+      14,
+      23
+    ]
+  ],
+  "scenario_b_random_forest": [
+    [
+      15,
+      5,
+      0
+    ],
+    [
+      8,
+      53,
+      10
+    ],
+    [
+      0,
+      2,
+      37
+    ]
+  ],
+  "scenario_b_dnn": [
+    [
+      13,
+      7,
+      0
+    ],
+    [
+      12,
+      48,
+      11
+    ],
+    [
+      0,
+      1,
+      38
+    ]
+  ]
+}
