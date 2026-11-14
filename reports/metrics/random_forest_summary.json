@@ -1,0 +1,50 @@
+{
+  "scenario": "A",
+  "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42), training split only",
+  "scoring": "macro-F1",
+  "test_set_used": false,
+  "baseline": {
+    "params": {
+      "select__k": 25,
+      "model__n_estimators": 300,
+      "model__max_depth": null,
+      "model__min_samples_leaf": 1
+    },
+    "mean_cv_macro_f1": 0.5697502523848414,
+    "std_cv_macro_f1": 0.039688823227955645,
+    "fold_scores": [
+      0.5111494658664469,
+      0.5515249481017124,
+      0.6284007119247393,
+      0.5947243255861455,
+      0.5629518104451634
+    ]
+  },
+  "best": {
+    "params": {
+      "model__max_depth": 10,
+      "model__min_samples_leaf": 1,
+      "model__n_estimators": 500,
+      "select__k": "all"
+    },
+    "mean_cv_macro_f1": 0.5982670184376788,
+    "std_cv_macro_f1": 0.05611185298180725,
+    "mean_train_macro_f1": 0.9844210583893688
+  },
+  "improvement_best_minus_baseline": 0.028516766052837372,
+  "n_candidates": 36,
+  "stage4_consistency_check": {
+    "25": {
+      "stage4_mean_5_seed_avg": 0.557,
+      "pipeline_mean_5_seed_avg": 0.5570212119992062,
+      "pipeline_mean_seed_42_only": 0.5697502523848414,
+      "abs_diff_5_seed_avg": 2.1211999206127707e-05
+    },
+    "all": {
+      "stage4_mean_5_seed_avg": 0.5753,
+      "pipeline_mean_5_seed_avg": 0.5752733394646358,
+      "pipeline_mean_seed_42_only": 0.573829678143111,
+      "abs_diff_5_seed_avg": 2.6660535364264604e-05
+    }
+  }
+}

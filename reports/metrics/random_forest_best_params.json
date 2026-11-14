@@ -1,0 +1,10 @@
+{
+  "best_params": {
+    "model__max_depth": 10,
+    "model__min_samples_leaf": 1,
+    "model__n_estimators": 500,
+    "select__k": "all"
+  },
+  "best_mean_cv_macro_f1": 0.5982670184376788,
+  "best_std_cv_macro_f1": 0.05611185298180725
+}
