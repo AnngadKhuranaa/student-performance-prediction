@@ -1,48 +1,75 @@
-"""Central project configuration: paths, constants, grade categories and feature columns.
+"""Project settings: paths, random seed, grade categories and feature lists.
 
-All other modules import values from here instead of hard-coding them.
+Every other file imports these values instead of hard-coding them.
 """
 
 from pathlib import Path
 
-# --------------------------------------------------------------------------
-# Paths (all relative to the project root, so the project works on any machine)
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
+# Paths (relative to the project root, so the project works on any machine)
+# ---------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-DATA_DIR = PROJECT_ROOT / "data"
-RAW_DATA_DIR = DATA_DIR / "raw"
-PROCESSED_DATA_DIR = DATA_DIR / "processed"
+RAW_DATA_PATH = PROJECT_ROOT / "data" / "raw" / "student-por.csv"
+PROCESSED_DATA_DIR = PROJECT_ROOT / "data" / "processed"
+TRAIN_PATH = PROCESSED_DATA_DIR / "train_scenario_a.csv"
+TEST_PATH = PROCESSED_DATA_DIR / "test_scenario_a.csv"
+
+# ---------------------------------------------------------------------------
+# SCENARIO SWITCH: the one setting to change to switch the app between scenarios
+#   False -> Scenario A: early-warning model, G1/G2 are NOT inputs (30 features)
+#   True  -> Scenario B: G1/G2 ARE inputs (32 features), higher accuracy
+# python -m src.train_evaluate always trains and saves BOTH scenarios;
+# this flag picks which saved models the app (app.py) loads and which inputs it asks for.
+# ---------------------------------------------------------------------------
+USE_PERIOD_GRADES = True
+SCENARIO = "B" if USE_PERIOD_GRADES else "A"
+
 MODELS_DIR = PROJECT_ROOT / "models"
-REPORTS_DIR = PROJECT_ROOT / "reports"
-FIGURES_DIR = REPORTS_DIR / "figures"
-METRICS_DIR = REPORTS_DIR / "metrics"
+SCENARIO_MODEL_DIRS = {"A": MODELS_DIR, "B": MODELS_DIR / "scenario_b"}
 
-RAW_DATA_PATH = RAW_DATA_DIR / "student-por.csv"
-RAW_DATA_SEPARATOR = ";"
 
-# --------------------------------------------------------------------------
+def model_paths(scenario):
+    """Saved-model file paths for one scenario ("A" or "B")."""
+    folder = SCENARIO_MODEL_DIRS[scenario]
+    return {
+        "rf": folder / "random_forest.joblib",
+        "dnn": folder / "dnn.keras",
+        "dnn_preprocessor": folder / "dnn_preprocessor.joblib",
+        "metadata": folder / "model_metadata.json",
+    }
+
+
+# Paths of the ACTIVE scenario (chosen by USE_PERIOD_GRADES above)
+_ACTIVE_PATHS = model_paths(SCENARIO)
+RF_MODEL_PATH = _ACTIVE_PATHS["rf"]
+DNN_MODEL_PATH = _ACTIVE_PATHS["dnn"]
+DNN_PREPROCESSOR_PATH = _ACTIVE_PATHS["dnn_preprocessor"]
+METADATA_PATH = _ACTIVE_PATHS["metadata"]
+
+FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
+METRICS_DIR = PROJECT_ROOT / "reports" / "metrics"
+
+# ---------------------------------------------------------------------------
 # Reproducibility and splitting
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 
-# --------------------------------------------------------------------------
 # Expected raw dataset shape (UCI Student Performance, Portuguese course)
-# --------------------------------------------------------------------------
 EXPECTED_N_ROWS = 649
 EXPECTED_N_COLUMNS = 33
 
-# Grades in the dataset use the Portuguese 0-20 scale.
+# Grades use the Portuguese 0-20 scale.
 GRADE_MIN = 0
 GRADE_MAX = 20
 
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Target: project-defined performance categories derived from G3.
-# NOTE: these three categories were defined for THIS project (10 is the
-# Portuguese pass mark). They are not part of the original dataset.
+# These three categories were defined for THIS project (10 is the Portuguese
+# pass mark); they are not part of the original dataset.
 # Each range is inclusive: (lowest G3, highest G3).
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 TARGET_SOURCE_COLUMN = "G3"
 TARGET_COLUMN = "performance_class"
 
@@ -51,12 +78,12 @@ GRADE_CATEGORIES = {
     1: ("Medium", (10, 13)),
     2: ("High", (14, 20)),
 }
-# Convenience mapping used for printing, reports and the Streamlit app.
-CLASS_NAMES = {label: name for label, (name, _) in GRADE_CATEGORIES.items()}
+CLASS_NAMES = {0: "Low", 1: "Medium", 2: "High"}
+CLASS_LABELS = [0, 1, 2]
 
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Feature columns
-# --------------------------------------------------------------------------
+# ---------------------------------------------------------------------------
 # Integer-valued attributes (counts, ages and ordinal 1-5 / 0-4 scales).
 NUMERIC_FEATURES = [
     "age", "Medu", "Fedu", "traveltime", "studytime", "failures",
@@ -71,32 +98,18 @@ CATEGORICAL_FEATURES = [
     "nursery", "higher", "internet", "romantic",
 ]
 
-# First- and second-period grades. Only used as inputs in Scenario B.
+# First- and second-period grades: inputs ONLY in Scenario B.
 PERIOD_GRADE_COLUMNS = ["G1", "G2"]
 GRADE_COLUMNS = PERIOD_GRADE_COLUMNS + [TARGET_SOURCE_COLUMN]
 
 EXPECTED_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES + GRADE_COLUMNS
 
-# Scenario A (False): early-warning model, G1/G2 excluded. Main model + app.
-# Scenario B (True):  ablation experiment, G1/G2 included.
-USE_PERIOD_GRADES = False
 
-
-def scenario_name(use_period_grades=USE_PERIOD_GRADES):
-    """Return 'A' (no period grades) or 'B' (with G1/G2)."""
-    return "B" if use_period_grades else "A"
-
-
-def feature_columns(use_period_grades=USE_PERIOD_GRADES):
+# Scenario A (use_period_grades=False): early-warning model, G1/G2 excluded.
+# Scenario B (use_period_grades=True):  G1/G2 included.
+# Tuning (src/random_forest.py, src/dnn.py) uses Scenario A; both scenarios reuse those hyperparameters.
+def feature_columns(use_period_grades=False):
     """Return (numeric_features, categorical_features) for the chosen scenario."""
-    numeric = NUMERIC_FEATURES + (PERIOD_GRADE_COLUMNS if use_period_grades else [])
-    return numeric, list(CATEGORICAL_FEATURES)
-
-
-def split_paths(use_period_grades=USE_PERIOD_GRADES):
-    """Return (train_path, test_path) for the chosen scenario's processed split."""
-    suffix = scenario_name(use_period_grades).lower()
-    return (
-        PROCESSED_DATA_DIR / f"train_scenario_{suffix}.csv",
-        PROCESSED_DATA_DIR / f"test_scenario_{suffix}.csv",
-    )
+    if use_period_grades:
+        return NUMERIC_FEATURES + PERIOD_GRADE_COLUMNS, list(CATEGORICAL_FEATURES)
+    return list(NUMERIC_FEATURES), list(CATEGORICAL_FEATURES)

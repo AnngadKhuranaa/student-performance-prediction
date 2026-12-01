@@ -186,10 +186,18 @@
       ]
     }
   },
-  "saved_models": [
-    "models/random_forest.joblib",
-    "models/dnn.keras",
-    "models/dnn_preprocessor.joblib",
-    "models/model_metadata.json"
-  ]
+  "saved_models": {
+    "A": [
+      "models/random_forest.joblib",
+      "models/dnn.keras",
+      "models/dnn_preprocessor.joblib",
+      "models/model_metadata.json"
+    ],
+    "B": [
+      "models/scenario_b/random_forest.joblib",
+      "models/scenario_b/dnn.keras",
+      "models/scenario_b/dnn_preprocessor.joblib",
+      "models/scenario_b/model_metadata.json"
+    ]
+  }
 }

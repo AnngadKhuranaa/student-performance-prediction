@@ -2,7 +2,6 @@
   "project": "Student Academic Performance Prediction Using Deep Neural Networks",
   "scenario": "A",
   "scenario_description": "Early-warning model: G1 and G2 are NOT inputs.",
-  "warning": "Scenario B (with G1/G2) was an ablation experiment only. The production app must not ask for or use G1/G2, and no Scenario B model is saved.",
   "target_column": "performance_class",
   "target_source": "G3",
   "class_mapping": {
@@ -68,7 +67,7 @@
   },
   "n_training_rows": 519,
   "random_seed": 42,
-  "final_training_date": "2026-11-14",
+  "final_training_date": "2026-11-17",
   "files": {
     "random_forest": {
       "path": "models/random_forest.joblib",

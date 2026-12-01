@@ -1,0 +1,128 @@
+{
+  "project": "Student Academic Performance Prediction Using Deep Neural Networks",
+  "scenario": "B",
+  "scenario_description": "Model with previous-period grades: G1 and G2 ARE inputs (G3 never is).",
+  "target_column": "performance_class",
+  "target_source": "G3",
+  "class_mapping": {
+    "0": {
+      "name": "Low",
+      "g3_range": [
+        0,
+        9
+      ]
+    },
+    "1": {
+      "name": "Medium",
+      "g3_range": [
+        10,
+        13
+      ]
+    },
+    "2": {
+      "name": "High",
+      "g3_range": [
+        14,
+        20
+      ]
+    }
+  },
+  "features": {
+    "numeric": [
+      "age",
+      "Medu",
+      "Fedu",
+      "traveltime",
+      "studytime",
+      "failures",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2"
+    ],
+    "categorical": [
+      "school",
+      "sex",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic"
+    ],
+    "n_raw_features": 32,
+    "n_encoded_features": 45
+  },
+  "n_training_rows": 519,
+  "random_seed": 42,
+  "final_training_date": "2026-11-17",
+  "files": {
+    "random_forest": {
+      "path": "models/scenario_b/random_forest.joblib",
+      "usage": "Complete pipeline: call predict / predict_proba on RAW feature DataFrames."
+    },
+    "dnn": {
+      "path": "models/scenario_b/dnn.keras",
+      "usage": "Expects inputs transformed by models/scenario_b/dnn_preprocessor.joblib (float32)."
+    },
+    "dnn_preprocessor": {
+      "path": "models/scenario_b/dnn_preprocessor.joblib",
+      "usage": "ColumnTransformer for the DNN only; not interchangeable with the RF pipeline."
+    }
+  },
+  "random_forest": {
+    "params": {
+      "select__k": "all",
+      "model__n_estimators": 500,
+      "model__max_depth": null,
+      "model__min_samples_leaf": 3,
+      "model__class_weight": "balanced"
+    },
+    "random_state": 42
+  },
+  "dnn": {
+    "architecture": {
+      "hidden_units": [
+        128,
+        64
+      ],
+      "dropout": 0.4,
+      "learning_rate": 0.001,
+      "l2": 0.001,
+      "activation": "relu",
+      "output": "softmax",
+      "n_classes": 3
+    },
+    "training": {
+      "epochs": 23,
+      "batch_size": 32,
+      "optimizer": "Adam",
+      "loss": "sparse_categorical_crossentropy",
+      "early_stopping": false,
+      "class_weight": {
+        "Low": 2.1625,
+        "Medium": 0.6091549295774648,
+        "High": 1.1161290322580646
+      }
+    }
+  },
+  "versions": {
+    "python_sklearn": "1.9.1",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  }
+}
